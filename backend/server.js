@@ -5,9 +5,12 @@ const app = express();
 
 
 
+
 const connectDB = require("./config/db");
 
 const parcelRoutes = require("./routes/parcelRoutes");
+
+const authRoutes = require("./routes/authRoutes");
 
 app.use(express.json());
 
@@ -19,6 +22,7 @@ app.get("/health", (req, res) => {
     res.send("ParcelTrail server is healthy!");
 });
 
+app.use("/api/auth", authRoutes);
 app.use("/api/parcels", parcelRoutes);
 
 const PORT = process.env.PORT || 5000;
