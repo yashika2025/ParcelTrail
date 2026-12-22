@@ -345,7 +345,7 @@ Evaluators can explore ParcelTrail using the following role-based access options
 A pre-configured security account is available for accessing the Security Dashboard.
 
 - **Email:** [security@parceltrail.com]
-- **Password:** [Security123]
+- **Password:** [Security@123]
 - **Access:** Register incoming parcels, view parcel records, update parcel statuses, and manage parcel information.
 
 ### Resident Account
