@@ -1,213 +1,424 @@
-# ParcelTrail 📦
+# ParcelTrail – Smart Parcel Management System
 
-### Smart Parcel Management System
+**A MERN Stack Application for Smart and Efficient Parcel Management**
 
-**Your Parcels, Always in Sight.**
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://parceltrail.vercel.app/)
+[![Frontend](https://img.shields.io/badge/Frontend-React-blue?logo=react)](https://parceltrail.vercel.app/)
+[![Backend](https://img.shields.io/badge/Backend-Node.js-green?logo=nodedotjs)](https://parceltrail-backend.onrender.com/)
 
-ParcelTrail is a full-stack web application designed to simplify parcel management in residential communities. It enables security personnel to register incoming parcels and manage their delivery status, while residents can log in to view and track their parcels through a personalized dashboard.
+## 1. Project Overview
 
-**GitHub Repository:** [https://github.com/yashika2025/ParcelTrail](https://github.com/yashika2025/ParcelTrail)
+ParcelTrail is a web-based parcel management system designed to simplify the process of handling incoming parcels in residential communities, apartments, and societies.
 
-## Live Demo
+In traditional residential communities, managing incoming parcels and keeping residents informed about their parcel status can be difficult when records are maintained manually.
 
-**Visit ParcelTrail:** https://parceltrail.vercel.app/
+ParcelTrail provides a centralized platform where security personnel can register incoming parcels, manage parcel records, and update delivery statuses, while residents can log in to view and track their own parcels.
 
-ParcelTrail is deployed using:
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Database:** MongoDB Atlas
----
+The application uses role-based authentication to provide separate functionality for security personnel and residents.
 
-## 🚀 Features
+**Live Application:** https://parceltrail.vercel.app/
 
-### 👤 Resident Portal
-- Secure resident registration and login.
-- View parcels registered under their email address.
-- Track parcel delivery status.
-- View parcel registration, received and collection timestamps.
-- Access a personalized resident dashboard.
+**GitHub Repository:** https://github.com/yashika2025/ParcelTrail
 
-### 🛡️ Security Portal
-- Secure security personnel login.
-- Register incoming parcels using the resident's registered email.
+## 2. Problem Statement
+
+Manual parcel management in residential communities can lead to:
+
+- Difficulty maintaining accurate parcel records.
+- Time-consuming parcel tracking.
+- Lack of centralized information.
+- Difficulty identifying parcel collection status.
+- Limited visibility for residents regarding their incoming parcels.
+
+ParcelTrail addresses these challenges through a centralized digital parcel management platform.
+
+## 3. Features and Functionality
+
+### Authentication and Authorization
+- Resident and security personnel registration.
+- Secure login and logout functionality.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based access control.
+- Protected routes for authenticated users.
+
+### Security Dashboard
+- Register incoming parcels.
 - View all registered parcels.
+- View parcel information.
 - Update parcel delivery status.
 - Delete parcel records.
-- View parcel registration and delivery timestamps.
+- Manage parcel records through a centralized dashboard.
 
-### 📦 Parcel Status Tracking
+### Resident Dashboard
+- View parcels associated with the logged-in resident.
+- Track parcel delivery status.
+- Access parcel information through a personalized dashboard.
 
-ParcelTrail supports four delivery statuses:
+### Parcel Management
+- Store parcel details in MongoDB.
+- Maintain parcel creation and update timestamps.
+- Support different parcel delivery statuses:
+  - Pending
+  - Received
+  - Ready for Collection
+  - Collected
 
-1. Pending
-2. Received
-3. Ready for Collection
-4. Collected
+### Validation and Error Handling
+- Input validation during registration and login.
+- Authentication middleware for protected APIs.
+- Role-based API authorization.
+- Error handling for invalid requests and database operations.
 
-### 🔐 Security Features
-- JWT-based authentication.
-- Password hashing using bcrypt.
-- Role-based access control.
-- Protected API routes.
-- Residents can access only their own parcel records.
+## 4. Technology Stack
 
----
-
-## 🛠️ Technology Stack
-
-| Component | Technologies |
+| Technology | Purpose |
 |---|---|
-| Frontend | React.js, Vite |
-| Backend | Node.js, Express.js |
-| Database | MongoDB |
-| Authentication | JSON Web Token (JWT) |
-| Password Security | bcrypt |
-| API Communication | Axios |
-| Styling | CSS |
+| MongoDB Atlas | Cloud database |
+| Express.js | Backend web framework |
+| React.js | Frontend user interface |
+| Node.js | Backend runtime |
+| Mongoose | MongoDB object data modelling |
+| JWT | Authentication and authorization |
+| bcrypt | Password hashing |
+| Axios | Frontend API communication |
+| React Router | Client-side navigation |
+| CSS | Styling and responsive UI |
+| Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
 
----
+## 5. Application Architecture
 
-## 🏗️ Project Structure
+ParcelTrail follows a client-server architecture using the MERN stack.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Users]
+
+    A --> B[React Frontend]
+
+    B --> C{User Role}
+
+    C --> D[Security Dashboard]
+    C --> E[Resident Dashboard]
+
+    D --> F[Axios API Requests]
+    E --> F
+
+    F --> G[Express REST API]
+
+    G --> H[JWT Authentication Middleware]
+
+    H --> I[Role-Based Authorization]
+
+    I --> J[Parcel Routes]
+    I --> K[Authentication Routes]
+
+    J --> L[Mongoose Models]
+    K --> L
+
+    L --> M[(MongoDB Atlas)]
+
+    N[Render Backend] --- G
+    O[Vercel Frontend] --- B
+```
+
+### Architecture Layers
+
+**1. Presentation Layer – React.js**
+
+Provides the user interface for residents and security personnel, including authentication pages and role-specific dashboards.
+
+**2. API Communication Layer – Axios**
+
+Handles communication between the React frontend and Express backend APIs. JWT tokens are attached to authenticated requests through an Axios interceptor.
+
+**3. Backend Layer – Node.js and Express.js**
+
+Processes API requests, validates input, handles authentication, enforces role-based permissions, and manages parcel operations.
+
+**4. Database Layer – MongoDB Atlas**
+
+Stores user accounts and parcel information using MongoDB collections and Mongoose models.
+
+### Authentication Workflow
+
+1. A user registers or logs in through the React frontend.
+2. The backend validates the submitted credentials.
+3. Passwords are securely hashed using bcrypt during registration.
+4. After successful login, the backend generates a JWT.
+5. The frontend stores the authentication token.
+6. Axios attaches the token to subsequent protected API requests.
+7. Authentication middleware verifies the token.
+8. Role-based authorization controls access to resident and security functionality.
+
+## 6. Project Structure
 
 ```text
 ParcelTrail/
 │
 ├── backend/
 │   ├── config/
+│   │   └── db.js
+│   │
 │   ├── middleware/
+│   │   └── Authentication middleware
+│   │
 │   ├── models/
+│   │   ├── User.js
+│   │   └── Parcel.js
+│   │
 │   ├── routes/
-│   ├── createSecurityUser.js
-│   ├── server.js
-│   └── package.json
+│   │   ├── authRoutes.js
+│   │   └── parcelRoutes.js
+│   │
+│   ├── .env
+│   ├── .gitignore
+│   ├── package.json
+│   └── server.js
 │
 ├── frontend/
+│   ├── public/
+│   │
 │   ├── src/
 │   │   ├── assets/
 │   │   ├── components/
 │   │   │   ├── Navbar.jsx
 │   │   │   └── ProtectedRoute.jsx
+│   │   │
 │   │   ├── pages/
 │   │   │   ├── Landing.jsx
 │   │   │   ├── Login.jsx
 │   │   │   ├── Register.jsx
-│   │   │   ├── ResidentDashboard.jsx
-│   │   │   └── SecurityDashboard.jsx
+│   │   │   ├── SecurityDashboard.jsx
+│   │   │   └── ResidentDashboard.jsx
+│   │   │
 │   │   ├── services/
 │   │   │   └── api.js
+│   │   │
 │   │   ├── App.jsx
 │   │   ├── App.css
+│   │   ├── index.css
 │   │   └── main.jsx
-│   └── package.json
+│   │
+│   ├── .env
+│   ├── .env.production
+│   ├── package.json
+│   └── vite.config.js
 │
+├── .gitignore
 └── README.md
 ```
 
----
-
-## ⚙️ Installation and Setup
+## 7. Installation and Setup
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure the following are installed:
 
-- Node.js
-- npm
-- MongoDB
+- Node.js and npm
+- MongoDB Atlas account
 - Git
+- Visual Studio Code
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/yashika2025/ParcelTrail.git
 cd ParcelTrail
 ```
 
-### 2. Backend Setup
+### Step 2: Backend Setup
 
-Navigate to the backend folder:
+Navigate to the backend directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder and configure the required environment variables:
+Create a `.env` file inside the backend directory:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
+PORT=5000
 ```
 
-Use the exact variable names expected by your backend configuration.
-
-Start the backend server:
+Start the backend:
 
 ```bash
-node server.js
+npm start
 ```
 
-The backend runs on port **5000**.
+The backend will run at:
 
-### 3. Frontend Setup
+```text
+http://localhost:5000
+```
 
-Open another terminal and navigate to the frontend folder:
+### Step 3: Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file inside the frontend directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite, usually:
+The frontend will be available at:
 
 ```text
 http://localhost:5173
 ```
 
+## 8. API Overview
+
+The backend exposes REST APIs for authentication and parcel management.
+
+### Authentication APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate a user |
+
+### Parcel APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/parcels` | Create a parcel |
+| GET | `/api/parcels` | Retrieve accessible parcel records |
+| GET | `/api/parcels/:id` | Retrieve a specific parcel |
+| PUT/PATCH | `/api/parcels/:id` | Update parcel information |
+| DELETE | `/api/parcels/:id` | Delete a parcel |
+
+Protected endpoints require a valid JWT in the Authorization header:
+
+```http
+Authorization: Bearer <your_token>
+```
+
+Access to parcel records is controlled by authentication and user roles.
+
+## 9. Deployment
+
+ParcelTrail is deployed using separate hosting services for its frontend and backend.
+
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://parceltrail.vercel.app/ |
+| Backend | Render | https://parceltrail-backend.onrender.com/ |
+| Database | MongoDB Atlas | Cloud-hosted database |
+
+The production frontend communicates with the deployed backend using the `VITE_API_URL` environment variable.
+
+Production environment variable:
+
+```env
+VITE_API_URL=https://parceltrail-backend.onrender.com/api
+```
+
+Sensitive configuration values, including database credentials and JWT secrets, are maintained as environment variables and are not committed to the public repository.
+
+## 10. Testing and Debugging
+
+The following major application workflows are part of the testing and validation process:
+
+- User registration and login.
+- Password hashing and JWT generation.
+- Authentication of protected API requests.
+- Role-based access restrictions.
+- Parcel creation and retrieval.
+- Parcel updates and status changes.
+- Parcel deletion.
+- Database connectivity and API error handling.
+- Frontend and backend integration.
+
+API responses and database operations can be verified using API testing tools and the application's dashboards.
+
+**Known limitations:**
+
+- No automated courier tracking integration.
+- No OTP-based verification.
+- No automated parcel notifications.
+- Parcel status updates depend on security personnel.
+
+## 11. AI Development Experience – Code0
+
+**AI Development Tool:** Code0 VS Code Extension
+
+Code0 was used as an AI-assisted development tool during the development of ParcelTrail.
+
+The tool supported development activities such as understanding the existing codebase, working with application components, backend API development, debugging, and code improvement.
+
+AI-assisted suggestions were reviewed and independently verified before being incorporated into the application.
+
+### Code0 Development Activities
+
+Document the following five activities based on your actual use of Code0:
+
+| No. | Development Activity | How Code0 Helped | Independent Verification and Outcome |
+|---|---|---|---|
+| 1 | Project Understanding | [Describe how Code0 helped you understand the project structure and existing implementation.] | [Describe what you checked yourself.] |
+| 2 | React Component Development | [Describe the component or frontend functionality you worked on using Code0.] | [Explain how you tested the component.] |
+| 3 | Backend API Development | [Describe the API or backend functionality assisted by Code0.] | [Explain how you verified the API response.] |
+| 4 | Database Integration | [Describe the MongoDB or Mongoose-related assistance.] | [Explain how you verified database operations.] |
+| 5 | Debugging and Refactoring | [Describe an actual bug or code improvement assisted by Code0.] | [Explain how you confirmed the issue was resolved.] |
+
+*Note: The activities above are documentation categories. Replace the bracketed descriptions with actual Code0 prompts, assistance received, independent checks, and outcomes.*
+
+## 12. Screenshots and Demonstration
+
+The following screenshots can be included to demonstrate the application's functionality:
+
+- Landing Page
+- User Registration Page
+- Login Page
+- Security Dashboard
+- Parcel Registration Form
+- Resident Dashboard
+- Parcel Status Management
+
+**Live Application:** https://parceltrail.vercel.app/
+
+**GitHub Repository:** https://github.com/yashika2025/ParcelTrail
+
+## 13. Future Enhancements
+
+- Email notifications for parcel status updates.
+- QR-based parcel identification.
+- Automated courier service integration.
+- Advanced parcel activity history.
+- Improved reporting and analytics.
+
+## 14. Conclusion
+
+ParcelTrail demonstrates the development of a full-stack parcel management application using the MERN stack.
+
+It combines React-based user interfaces, RESTful APIs, JWT authentication, role-based authorization, and MongoDB data management to provide a centralized parcel tracking solution for residential communities.
+
+The project demonstrates practical application development, backend and frontend integration, database operations, authentication, debugging, and deployment.
+
 ---
 
-## 🔄 Application Workflow
+**Developed as a MERN Stack Full-Stack Development Project**
 
-1. Residents create an account using their name, email and password.
-2. Security personnel log in using their security account.
-3. Security personnel register incoming parcels using the resident's registered email.
-4. The parcel is stored in MongoDB and associated with the resident.
-5. Residents log in to view their registered parcels.
-6. Security personnel update parcel statuses as delivery progresses.
-7. Residents can view the latest status and relevant timestamps through their dashboard.
+**GitHub:** https://github.com/yashika2025/ParcelTrail
 
----
-
-## 📅 Parcel Timestamp Tracking
-
-ParcelTrail records important delivery events:
-
-- **Registered At:** When the parcel is registered by security.
-- **Received At:** When the parcel status changes to Received.
-- **Collected At:** When the parcel status changes to Collected.
-
-These timestamps help residents understand the progress of their deliveries.
-
----
-
-## 🎯 Project Objective
-
-The primary objective of ParcelTrail is to provide a simple, secure and organized parcel management solution for residential communities.
-
-It aims to reduce manual parcel tracking efforts, improve communication between security personnel and residents, and provide clear visibility into parcel delivery progress.
-
----
-
-## 👩‍💻 Developer
-
-**Yashika Raj**
-
-B.Tech – Computer Science and Engineering  
-Cybersecurity and Digital Forensics
-
-**GitHub:** [@yashika2025](https://github.com/yashika2025)
-
----
-
-**ParcelTrail – Your Parcels, Always in Sight.** 📦
+**Live Demo:** https://parceltrail.vercel.app/
