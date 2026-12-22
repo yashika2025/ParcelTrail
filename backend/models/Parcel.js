@@ -34,9 +34,19 @@ const parcelSchema = new mongoose.Schema({
     },
 
     status: {
-    type: String,
-    enum: ["Pending", "Received", "Ready for Collection", "Collected"],
-    default: "Pending"
+        type: String,
+        enum: ["Pending", "Received", "Ready for Collection", "Collected"],
+        default: "Pending"
+    },
+
+    receivedAt: {
+        type: Date,
+        default: null
+    },
+
+    collectedAt: {
+        type: Date,
+        default: null
     }
 
 }, { timestamps: true });

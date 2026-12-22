@@ -1,3 +1,4 @@
+
 import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
@@ -11,16 +12,26 @@ function Navbar() {
     };
 
     return (
-        <nav>
-            <Link to={user?.role === "security" ? "/security" : "/resident"}>
-                ParcelTrail
+        <nav className="main-navbar">
+            <Link
+                to={user?.role === "security" ? "/security" : "/resident"}
+                className="navbar-logo"
+            >
+                ParcelTrail<span>.</span>
             </Link>
 
-            <span>Welcome, {user?.name}</span>
+            <div className="navbar-right">
+                <span className="navbar-welcome">
+                    Welcome, {user?.name}
+                </span>
 
-            <button onClick={handleLogout}>
-                Logout
-            </button>
+                <button
+                    className="navbar-logout"
+                    onClick={handleLogout}
+                >
+                    Logout
+                </button>
+            </div>
         </nav>
     );
 }

@@ -146,35 +146,49 @@ router.get("/:id", jwtAuth, async (req, res) => {
 });
 
 
+
 router.put("/:id", jwtAuth, roleAuth("security"), async (req, res) => {
 
     try {
         const { apartment, deliveryCompany, description, status } = req.body;
+
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({
-               message: "Invalid parcel ID."
+                message: "Invalid parcel ID."
             });
         }
-        const updatedParcel = await Parcel.findByIdAndUpdate(
-            req.params.id,
-            {
-                apartment,
-                deliveryCompany,
-                description,
-                status
-            },
-            { new: true, runValidators: true }
-        );
 
-        if (!updatedParcel) {
+        const parcel = await Parcel.findById(req.params.id);
+
+        if (!parcel) {
             return res.status(404).json({
                 message: "Parcel not found."
             });
         }
 
+        if (apartment !== undefined) parcel.apartment = apartment;
+        if (deliveryCompany !== undefined) parcel.deliveryCompany = deliveryCompany;
+        if (description !== undefined) parcel.description = description;
+
+        // Record when parcel is received
+        if (status !== undefined) {
+            if (status === "Received" && parcel.status !== "Received") {
+                parcel.receivedAt = new Date();
+            }
+
+            // Record when parcel is collected
+            if (status === "Collected" && parcel.status !== "Collected") {
+                parcel.collectedAt = new Date();
+            }
+
+            parcel.status = status;
+        }
+
+        await parcel.save();
+
         res.status(200).json({
             message: "Parcel updated successfully!",
-            parcel: updatedParcel
+            parcel
         });
 
     } catch (error) {
@@ -185,6 +199,7 @@ router.put("/:id", jwtAuth, roleAuth("security"), async (req, res) => {
     }
 
 });
+
 
 
 router.delete("/:id", jwtAuth, roleAuth("security"), async (req, res) => {

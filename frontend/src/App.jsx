@@ -1,6 +1,10 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+import Landing from "./pages/Landing";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
+
 import ResidentDashboard from "./pages/ResidentDashboard";
 import SecurityDashboard from "./pages/SecurityDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -10,19 +14,12 @@ function App() {
         <BrowserRouter>
             <Routes>
 
-                {/* Redirect homepage to login */}
-                <Route
-                    path="/"
-                    element={<Navigate to="/login" />}
-                />
+                <Route path="/" element={<Landing />} />
 
-                {/* Login page */}
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
+                <Route path="/login" element={<Login />} />
 
-                {/* Resident Dashboard */}
+                <Route path="/register" element={<Register />} />
+
                 <Route
                     path="/resident"
                     element={
@@ -32,7 +29,6 @@ function App() {
                     }
                 />
 
-                {/* Security Dashboard */}
                 <Route
                     path="/security"
                     element={
@@ -41,6 +37,8 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+
+                <Route path="*" element={<Navigate to="/" />} />
 
             </Routes>
         </BrowserRouter>
