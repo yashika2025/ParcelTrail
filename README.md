@@ -8,6 +8,14 @@ ParcelTrail is a full-stack web application designed to simplify parcel manageme
 
 **GitHub Repository:** [https://github.com/yashika2025/ParcelTrail](https://github.com/yashika2025/ParcelTrail)
 
+## Live Demo
+
+**Visit ParcelTrail:** https://parceltrail.vercel.app/
+
+ParcelTrail is deployed using:
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
 ---
 
 ## 🚀 Features
