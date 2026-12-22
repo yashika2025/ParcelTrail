@@ -2,7 +2,7 @@ require("dotenv").config({ path: __dirname + "/.env" });
 
 const express = require("express");
 const app = express();
-
+const cors = require("cors");
 
 
 
@@ -12,6 +12,7 @@ const parcelRoutes = require("./routes/parcelRoutes");
 
 const authRoutes = require("./routes/authRoutes");
 
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {

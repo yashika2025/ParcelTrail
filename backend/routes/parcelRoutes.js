@@ -1,21 +1,52 @@
 
 const express = require("express");
+const mongoose = require("mongoose");
 
 const router = express.Router();
-const Parcel = require("../models/Parcel");
 
-router.post("/", async (req, res) => {
+const Parcel = require("../models/Parcel");
+const User = require("../models/User");
+
+const jwtAuth = require("../middleware/jwtAuth");
+const roleAuth = require("../middleware/roleAuth");
+
+router.post("/", jwtAuth, roleAuth("security"), async (req, res) => {
 
     try {
-        const parcel = req.body;
+        const {
+            recipientEmail,
+            apartment,
+            deliveryCompany,
+            description
+        } = req.body;
 
-        if (!parcel.recipient || !parcel.apartment || !parcel.deliveryCompany) {
+        if (!recipientEmail || !apartment || !deliveryCompany) {
             return res.status(400).json({
                 message: "Please provide all required parcel details."
             });
         }
 
-        const newParcel = await Parcel.create(parcel);
+        // Find the resident
+        const resident = await User.findOne({
+            email: recipientEmail.toLowerCase().trim(),
+            role: "resident"
+        });
+
+        if (!resident) {
+            return res.status(404).json({
+                message: "Resident not found."
+            });
+        }
+
+        // Create the parcel
+        const newParcel = await Parcel.create({
+            recipient: resident.name,
+            recipientUserId: resident._id,
+            createdBy: req.user.userId,
+            apartment,
+            deliveryCompany,
+            description
+        });
 
         res.status(201).json({
             message: "Parcel received successfully!",
@@ -23,16 +54,37 @@ router.post("/", async (req, res) => {
         });
 
     } catch (error) {
+
+        console.error("Parcel registration error:", error.message);
+
         res.status(500).json({
-            message: "Failed to register parcel.",
-            error: error.message
+            message: "Failed to register parcel."
         });
+
     }
 
 });
 
+// Get parcels belonging to the logged-in resident
+router.get("/my", jwtAuth, roleAuth("resident"), async (req, res) => {
+    try {
+        const parcels = await Parcel.find({
+            recipientUserId: req.user.userId
+        }).sort({ createdAt: -1 });
 
-router.get("/", async (req, res) => {
+        res.status(200).json({
+            message: "Your parcels retrieved successfully!",
+            parcels
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Error retrieving your parcels."
+        });
+    }
+});
+
+router.get("/", jwtAuth, roleAuth("security"), async (req, res) => {
 
     try {
         const parcels = await Parcel.find();
@@ -52,14 +104,30 @@ router.get("/", async (req, res) => {
 });
 
 
-router.get("/:id", async (req, res) => {
+
+router.get("/:id", jwtAuth, async (req, res) => {
 
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                message: "Invalid parcel ID."
+            });
+        }
+
         const parcel = await Parcel.findById(req.params.id);
 
         if (!parcel) {
             return res.status(404).json({
                 message: "Parcel not found."
+            });
+        }
+
+        if (
+            req.user.role === "resident" &&
+            parcel.recipientUserId.toString() !== req.user.userId
+        ) {
+            return res.status(403).json({
+                 message: "Access denied. This parcel does not belong to you."
             });
         }
 
@@ -78,12 +146,23 @@ router.get("/:id", async (req, res) => {
 });
 
 
-router.put("/:id", async (req, res) => {
+router.put("/:id", jwtAuth, roleAuth("security"), async (req, res) => {
 
     try {
+        const { apartment, deliveryCompany, description, status } = req.body;
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+               message: "Invalid parcel ID."
+            });
+        }
         const updatedParcel = await Parcel.findByIdAndUpdate(
             req.params.id,
-            req.body,
+            {
+                apartment,
+                deliveryCompany,
+                description,
+                status
+            },
             { new: true, runValidators: true }
         );
 
@@ -108,9 +187,14 @@ router.put("/:id", async (req, res) => {
 });
 
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", jwtAuth, roleAuth("security"), async (req, res) => {
 
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+               message: "Invalid parcel ID."
+           });
+        }
         const deletedParcel = await Parcel.findByIdAndDelete(req.params.id);
 
         if (!deletedParcel) {

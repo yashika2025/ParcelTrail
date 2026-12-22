@@ -7,6 +7,18 @@ const parcelSchema = new mongoose.Schema({
         required: true
     },
 
+    recipientUserId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+
     apartment: {
         type: String,
         required: true
@@ -22,8 +34,9 @@ const parcelSchema = new mongoose.Schema({
     },
 
     status: {
-        type: String,
-        default: "Pending"
+    type: String,
+    enum: ["Pending", "Received", "Ready for Collection", "Collected"],
+    default: "Pending"
     }
 
 }, { timestamps: true });
