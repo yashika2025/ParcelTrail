@@ -336,6 +336,26 @@ VITE_API_URL=https://parceltrail-backend.onrender.com/api
 
 Sensitive configuration values, including database credentials and JWT secrets, are maintained as environment variables and are not committed to the public repository.
 
+## Demo Access
+
+Evaluators can explore ParcelTrail using the following role-based access options.
+
+### Security Account
+
+A pre-configured security account is available for accessing the Security Dashboard.
+
+- **Email:** [security@parceltrail.com]
+- **Password:** [Security123]
+- **Access:** Register incoming parcels, view parcel records, update parcel statuses, and manage parcel information.
+
+### Resident Account
+
+Residents can create their own accounts through the **Register** page on the application.
+
+After successful registration and login, they can access the Resident Dashboard to view and track their associated parcels.
+
+**Live Application:** https://parceltrail.vercel.app/
+
 ## 10. Testing and Debugging
 
 The following major application workflows are part of the testing and validation process:
