@@ -408,12 +408,26 @@ Document the following five activities based on your actual use of Code0:
 The following screenshots can be included to demonstrate the application's functionality:
 
 - Landing Page
+- <img width="1915" height="975" alt="image" src="https://github.com/user-attachments/assets/44b13c1e-55a1-483e-8fd1-a434ba48dc67" />
+
 - User Registration Page
+- <img width="1128" height="882" alt="image" src="https://github.com/user-attachments/assets/d5e36274-42e8-41c2-ad2b-4cd340589387" />
+
 - Login Page
+- <img width="1136" height="870" alt="image" src="https://github.com/user-attachments/assets/3e2c10e1-9bac-491e-b12a-18c50ce53cdf" />
+
 - Security Dashboard
+- <img width="1147" height="876" alt="image" src="https://github.com/user-attachments/assets/d0d02582-ce4d-4af2-a2fd-edd6874476aa" />
+
 - Parcel Registration Form
+- <img width="1186" height="478" alt="image" src="https://github.com/user-attachments/assets/ee0eefab-18e6-4127-a68e-c91132e448c2" />
+
 - Resident Dashboard
+- <img width="1128" height="861" alt="image" src="https://github.com/user-attachments/assets/d9bae3a5-46e2-4b2d-bb04-522b8543cd99" />
+
 - Parcel Status Management
+- <img width="1225" height="883" alt="image" src="https://github.com/user-attachments/assets/c97b12c4-803a-4776-b898-69fc1f3044a3" />
+
 
 **Live Application:** https://parceltrail.vercel.app/
 
